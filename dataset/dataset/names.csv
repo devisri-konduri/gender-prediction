@@ -1,0 +1,55 @@
+Name,Gender
+Rahul,Male
+Rohan,Male
+Arjun,Male
+Karthik,Male
+Vijay,Male
+Anil,Male
+Suresh,Male
+Rajesh,Male
+Amit,Male
+Varun,Male
+Prakash,Male
+Manoj,Male
+Deepak,Male
+Naveen,Male
+Harish,Male
+Venkat,Male
+Rakesh,Male
+Ajay,Male
+Kiran,Male
+Tarun,Male
+Priya,Female
+Pooja,Female
+Anjali,Female
+Kavya,Female
+Sneha,Female
+Divya,Female
+Swathi,Female
+Deepika,Female
+Meena,Female
+Aishwarya,Female
+Lakshmi,Female
+Sowmya,Female
+Nandini,Female
+Shreya,Female
+Bhavana,Female
+Harini,Female
+Keerthana,Female
+Radhika,Female
+Pavithra,Female
+Sushmita,Female
+model = Pipeline([
+    ('vectorizer', CountVectorizer(
+        analyzer='char',
+        ngram_range=(1,3)
+    )),
+    ('classifier', MultinomialNB())
+])
+X_train, X_test, y_train, y_test = train_test_split(
+    X,
+    y,
+    test_size=0.2,
+    random_state=42,
+    stratify=y
+)
